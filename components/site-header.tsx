@@ -7,10 +7,10 @@ export function SiteHeader() {
       <Link
         href="/"
         className="flex items-center gap-2 text-foreground"
-        aria-label="Galerie Vesper, home"
+        aria-label="Gallery Pulanglobo, home"
       >
         <span aria-hidden="true" className="size-2.5 rounded-full bg-dot" />
-        <span className="font-serif text-2xl leading-none">Galerie Vesper</span>
+        <span className="font-serif text-2xl leading-none">Gallery Pulanglobo</span>
       </Link>
       <nav aria-label="Main" className="flex items-center gap-6 text-sm">
         <Link
@@ -20,7 +20,7 @@ export function SiteHeader() {
           Collection
         </Link>
         <a
-          href="mailto:hello@galerievesper.com"
+          href="mailto:hello@gallerypulanglobo.com"
           className="hidden text-muted-foreground transition-colors hover:text-foreground sm:inline"
         >
           Inquire

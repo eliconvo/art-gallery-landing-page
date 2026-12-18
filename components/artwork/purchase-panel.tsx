@@ -194,10 +194,10 @@ export function PurchasePanel({
         <p className="text-center text-xs text-muted-foreground">
           Online payments are not live yet. To reserve this work, email{' '}
           <a
-            href={`mailto:hello@galerievesper.com?subject=${encodeURIComponent(`Purchase inquiry: ${title}`)}`}
+            href={`mailto:hello@gallerypulanglobo.com?subject=${encodeURIComponent(`Purchase inquiry: ${title}`)}`}
             className="underline underline-offset-2 hover:text-foreground"
           >
-            hello@galerievesper.com
+            hello@gallerypulanglobo.com
           </a>
           .
         </p>
