@@ -4,7 +4,7 @@ artist: Imani Okafor
 year: 2026
 medium: Acrylic wash on canvas
 dimensions: 100 × 130 cm
-price: 6400
+price: 370000
 image: /v0-cms/artworks/red-field-no-4.png
 availability: reserved
 order: 3
