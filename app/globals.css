@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist), 'Geist', 'Geist Fallback', system-ui, sans-serif;
+  --font-serif: var(--font-instrument), 'Instrument Serif', Georgia, serif;
+  --color-dot: var(--dot);
+  --color-dot-foreground: var(--dot-foreground);
+  --color-wall: var(--wall);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  /* gallery wall, label card, graphite ink, and the red "sold" dot */
+  --background: oklch(0.945 0.004 247);
+  --wall: oklch(0.945 0.004 247);
+  --foreground: oklch(0.21 0.006 255);
+  --card: oklch(0.992 0.001 247);
+  --card-foreground: oklch(0.21 0.006 255);
+  --popover: oklch(0.992 0.001 247);
+  --popover-foreground: oklch(0.21 0.006 255);
+  --primary: oklch(0.21 0.006 255);
+  --primary-foreground: oklch(0.992 0.001 247);
+  --secondary: oklch(0.905 0.005 247);
+  --secondary-foreground: oklch(0.21 0.006 255);
+  --muted: oklch(0.905 0.005 247);
+  --muted-foreground: oklch(0.47 0.008 255);
+  --accent: oklch(0.905 0.005 247);
+  --accent-foreground: oklch(0.21 0.006 255);
+  --dot: oklch(0.57 0.215 27);
+  --dot-foreground: oklch(0.992 0.001 247);
+  --destructive: oklch(0.57 0.215 27);
+  --border: oklch(0.86 0.006 247);
+  --input: oklch(0.86 0.006 247);
+  --ring: oklch(0.21 0.006 255);
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .hung {
+    box-shadow:
+      0 1px 1px oklch(0.21 0.006 255 / 0.08),
+      0 12px 24px -8px oklch(0.21 0.006 255 / 0.25),
+      0 40px 60px -20px oklch(0.21 0.006 255 / 0.3);
+  }
+
+  .reveal {
+    animation: reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+}
