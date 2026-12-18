@@ -28,7 +28,7 @@ export async function generateMetadata({
   const artwork = await getArtwork((await params).slug)
   if (!artwork) return {}
   return {
-    title: `${artwork.data.title} by ${artwork.data.artist} — Galerie Vesper`,
+    title: `${artwork.data.title} by ${artwork.data.artist} — Gallery Pulanglobo`,
     description: `${artwork.data.medium}, ${artwork.data.dimensions}. Original artwork by ${artwork.data.artist}.`,
   }
 }

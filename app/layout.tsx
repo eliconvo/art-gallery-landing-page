@@ -12,7 +12,7 @@ const instrument = Instrument_Serif({
 })
 
 export const metadata: Metadata = {
-  title: 'Galerie Vesper — Original paintings & works on paper',
+  title: 'Gallery Pulanglobo — Original paintings & works on paper',
   description:
     'An online gallery of original paintings, drawings and works on paper by contemporary artists. Every piece is one of a kind and ships ready to hang.',
   generator: 'v0.app',
