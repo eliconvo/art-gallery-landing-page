@@ -11,9 +11,9 @@ export async function getPublishedArtworks() {
 }
 
 export function formatPrice(value: number) {
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('en-PH', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'PHP',
     maximumFractionDigits: 0,
   }).format(value)
 }

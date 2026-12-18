@@ -8,6 +8,7 @@ import {
   Lock,
   QrCode,
   ShieldCheck,
+  Store,
   Truck,
   Wallet,
   type LucideIcon,
@@ -41,7 +42,7 @@ const PAYMENT_METHODS: {
   {
     id: 'bank',
     label: 'Bank transfer',
-    hint: 'Wire or SEPA transfer, artwork held for 5 days',
+    hint: 'InstaPay or PESONet, artwork held for 5 days',
     icon: Landmark,
     placeholder:
       'Bank details and your unique payment reference will appear here.',
@@ -52,6 +53,28 @@ const PAYMENT_METHODS: {
     hint: 'Scan with your banking or wallet app',
     icon: QrCode,
     placeholder: 'A scannable payment QR code will be generated here.',
+  },
+]
+
+type DeliveryMethodId = 'pickup' | 'customer-courier'
+
+const DELIVERY_METHODS: {
+  id: DeliveryMethodId
+  label: string
+  hint: string
+  icon: LucideIcon
+}[] = [
+  {
+    id: 'pickup',
+    label: 'Pickup at the gallery',
+    hint: 'Collect in person by appointment, free of charge',
+    icon: Store,
+  },
+  {
+    id: 'customer-courier',
+    label: 'Book your own courier',
+    hint: 'You arrange and pay for pickup from the gallery',
+    icon: Truck,
   },
 ]
 
@@ -68,6 +91,7 @@ export function PurchasePanel({
 }) {
   const [step, setStep] = useState<'details' | 'checkout'>('details')
   const [method, setMethod] = useState<PaymentMethodId>('paypal')
+  const [delivery, setDelivery] = useState<DeliveryMethodId>('pickup')
   const selected = PAYMENT_METHODS.find((m) => m.id === method)!
 
   if (step === 'details') {
@@ -93,7 +117,7 @@ export function PurchasePanel({
           <ul className="grid grid-cols-1 gap-2 pt-1 text-xs text-muted-foreground sm:grid-cols-2">
             <li className="flex items-center gap-2">
               <Truck className="size-4" aria-hidden="true" />
-              Insured shipping included
+              Pickup or customer-booked courier
             </li>
             <li className="flex items-center gap-2">
               <ShieldCheck className="size-4" aria-hidden="true" />
@@ -123,6 +147,52 @@ export function PurchasePanel({
           <span className="tabular-nums">{priceLabel}</span>
         </p>
       </div>
+
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">
+          Delivery
+        </legend>
+        {DELIVERY_METHODS.map((option) => {
+          const Icon = option.icon
+          const checked = option.id === delivery
+          return (
+            <label
+              key={option.id}
+              className={cn(
+                'flex cursor-pointer items-center gap-3 rounded-md border bg-card p-3 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
+                checked ? 'border-foreground' : 'hover:border-foreground/40',
+              )}
+            >
+              <input
+                type="radio"
+                name="delivery-method"
+                value={option.id}
+                checked={checked}
+                onChange={() => setDelivery(option.id)}
+                className="sr-only"
+              />
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'flex size-4 shrink-0 items-center justify-center rounded-full border',
+                  checked && 'border-foreground',
+                )}
+              >
+                {checked && (
+                  <span className="size-2 rounded-full bg-foreground" />
+                )}
+              </span>
+              <Icon className="size-5 shrink-0" aria-hidden="true" />
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="text-sm font-medium">{option.label}</span>
+                <span className="truncate text-xs text-muted-foreground">
+                  {option.hint}
+                </span>
+              </span>
+            </label>
+          )
+        })}
+      </fieldset>
 
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">

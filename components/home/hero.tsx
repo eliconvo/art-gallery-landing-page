@@ -46,7 +46,7 @@ export function Hero({ artwork }: { artwork: HeroArtwork }) {
           style={{ animationDelay: '160ms' }}
         >
           One-of-a-kind paintings and works on paper from independent artists.
-          Every piece ships insured, ready to hang, with a signed certificate
+          Every piece is ready to hang, available for pickup or your own courier, with a signed certificate
           of authenticity.
         </p>
         <div
